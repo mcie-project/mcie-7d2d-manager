@@ -159,7 +159,7 @@ if printf '%s\n' "$PW1" | "$SRC/install.sh" --with-game --players "$PLAYERS" --w
   systemctl disable mcie-firstboot.service >/dev/null 2>&1
   msg "Installation terminée !
 
-Panneau web :  http://$IP:8091
+Panneau web :  http://$IP:8090
 Utilisateur :  admin  (mot de passe choisi à l'instant)
 Mot de passe telnet (console d'administration) : ${TPW:-voir le panneau}
 
@@ -168,7 +168,7 @@ doit être généré.
 
 À faire sur votre box : rediriger vers $IP les ports
   26900/TCP, 26900/UDP et 26901 à 26903/UDP.
-Ne pas ouvrir 8091 (panneau) ni 8081 (telnet) sur Internet." 22
+Ne pas ouvrir 8090 (panneau) ni 8081 (telnet) sur Internet." 22
 else
   unset PW1 PW2
   msg "L'installation n'a pas pu se terminer.

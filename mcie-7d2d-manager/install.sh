@@ -14,7 +14,7 @@
 set -euo pipefail
 
 PRODUCT="MCIE 7D2D Manager"
-VERSION="1.0.3"
+VERSION="1.0.4"
 SRC="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 APP_DIR=/opt/mcie-7d2d-manager
 CONF_DIR=/etc/mcie-7d2d
@@ -27,7 +27,7 @@ SERVICE=7dtd-server
 PANEL_SERVICE=mcie-7d2d-panel
 APPID=294420
 
-WITH_GAME=0; PLAYERS=""; WORLD=""; CROSSPLAY=""; PORT=8091; PW_STDIN=0; START=0; ASSUME_YES=0
+WITH_GAME=0; PLAYERS=""; WORLD=""; CROSSPLAY=""; PORT=8090; PW_STDIN=0; START=0; ASSUME_YES=0
 usage() { sed -n '2,13p' "$0" | sed 's/^# \{0,1\}//'; exit 0; }
 while [[ $# -gt 0 ]]; do
   case "$1" in

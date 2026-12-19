@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="generator" content="pandoc" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <title>MCIE 7D2D Manager 1.0.3 — Guide</title>
+  <title>MCIE 7D2D Manager 1.0.4 — Guide</title>
   <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -130,7 +130,7 @@ installe ensuite SteamCMD, télécharge le serveur 7 Days to Die et
 configure le panneau.</td>
 </tr>
 <tr class="odd">
-<td><strong>Panneau web</strong> (port 8091)</td>
+<td><strong>Panneau web</strong> (port 8090)</td>
 <td>Permet de régler tout le <code>serverconfig.xml</code> en français.
 Il vérifie le cross-play, gère les mods (installation d’un
 <code>.zip</code>, activation, suppression) et donne accès à la console
@@ -359,7 +359,7 @@ joueurs doivent aussi avoir la même version du jeu que le serveur.</p>
 <hr />
 <h2 id="créer-la-clé-usb">4. Créer la clé USB</h2>
 <ol type="1">
-<li>Récupérez <code>mcie-7d2d-manager-1.0.3-debian13-amd64.iso</code>.
+<li>Récupérez <code>mcie-7d2d-manager-1.0.4-debian13-amd64.iso</code>.
 Il se trouve dans la page <strong>Releases</strong> du dépôt GitHub, ou
 vous pouvez le construire vous-même (section 9).</li>
 <li>Copiez-le sur une clé USB de 2 Go ou plus. <strong>Le contenu de la
@@ -368,7 +368,7 @@ clé sera effacé.</strong>
 <li>Sous Windows : <a href="https://rufus.ie">Rufus</a> (mode
 <strong>DD</strong> si demandé) ou balenaEtcher.</li>
 <li>Sous Linux :
-<code>sudo dd if=mcie-7d2d-manager-1.0.3-debian13-amd64.iso of=/dev/sdX bs=4M status=progress oflag=sync</code></li>
+<code>sudo dd if=mcie-7d2d-manager-1.0.4-debian13-amd64.iso of=/dev/sdX bs=4M status=progress oflag=sync</code></li>
 </ul></li>
 <li>Démarrez le serveur sur la clé (F12, F11, F8 ou Échap selon la carte
 mère). L’ISO démarre en BIOS comme en UEFI.</li>
@@ -431,7 +431,7 @@ minutes, plus si un monde aléatoire doit être généré. Le serveur
 redémarre aussi avec la machine.</p>
 <hr />
 <h2 id="le-panneau-web">7. Le panneau web</h2>
-<p>Ouvrez <code>http://&lt;adresse-du-serveur&gt;:8091</code> et
+<p>Ouvrez <code>http://&lt;adresse-du-serveur&gt;:8090</code> et
 connectez-vous avec l’utilisateur <code>admin</code>.</p>
 <table>
 <colgroup>
@@ -569,7 +569,7 @@ modifiez-le, puis cliquez sur <strong>Exporter</strong>.</p>
 <td>❌ Non (sauf derrière un proxy)</td>
 </tr>
 <tr class="odd">
-<td>8091</td>
+<td>8090</td>
 <td>TCP</td>
 <td>Panneau MCIE</td>
 <td>❌ Non, réseau local ou VPN uniquement</td>
@@ -583,9 +583,9 @@ redirigez les ports sur la box <strong>et</strong> sur le routeur.</p>
 <h2 id="installer-sans-liso-construire-liso">9. Installer sans l’ISO /
 construire l’ISO</h2>
 <p><strong>Sur une Debian 13 existante</strong> (fichier
-<code>telechargements/mcie-7d2d-manager-1.0.3-debian13.zip</code> du
+<code>telechargements/mcie-7d2d-manager-1.0.4-debian13.zip</code> du
 dépôt ou de la Release) :</p>
-<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">unzip</span> mcie-7d2d-manager-1.0.3-debian13.zip <span class="kw">&amp;&amp;</span> <span class="bu">cd</span> mcie-7d2d-manager-1.0.3</span>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">unzip</span> mcie-7d2d-manager-1.0.4-debian13.zip <span class="kw">&amp;&amp;</span> <span class="bu">cd</span> mcie-7d2d-manager-1.0.4</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> sh install.sh <span class="at">--with-game</span> <span class="at">--players</span> 8 <span class="at">--world</span> RWG:8192 <span class="at">--crossplay</span> <span class="at">--start</span></span></code></pre></div>
 <p>Relancer <code>sudo sh install.sh</code> plus tard <strong>met à
 jour</strong> le panneau. La configuration, les mots de passe et les

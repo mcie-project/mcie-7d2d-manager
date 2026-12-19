@@ -12,7 +12,7 @@ Ce guide explique comment monter un serveur dédié **7 Days to Die** sous **Deb
 |---|---|
 | **ISO MCIE 7D2D Manager** | Installe Debian 13 déjà préparé (français, fuseau horaire ; clavier au choix, AZERTY français par défaut). Avant le partitionnement, elle affiche les besoins matériels, demande le cross-play, le nombre de joueurs et le monde, puis calcule la RAM nécessaire. |
 | **Assistant du premier démarrage** | Il vérifie la RAM et peut créer un fichier d'échange (swap). Il installe ensuite SteamCMD, télécharge le serveur 7 Days to Die et configure le panneau. |
-| **Panneau web** (port 8091) | Permet de régler tout le `serverconfig.xml` en français. Il vérifie le cross-play, gère les mods (installation d'un `.zip`, activation, suppression) et donne accès à la console telnet et aux journaux. Il démarre, arrête et met à jour le serveur, avec le choix de la branche Steam. |
+| **Panneau web** (port 8090) | Permet de régler tout le `serverconfig.xml` en français. Il vérifie le cross-play, gère les mods (installation d'un `.zip`, activation, suppression) et donne accès à la console telnet et aux journaux. Il démarre, arrête et met à jour le serveur, avec le choix de la branche Steam. |
 | **install.sh** | Installe la même chose sur une Debian 13 déjà en place. Relancé, il met à jour une installation existante. |
 
 ---
@@ -92,10 +92,10 @@ Si une seule condition manque, les joueurs PC entrent quand même, mais **les co
 
 ## 4. Créer la clé USB
 
-1. Récupérez `mcie-7d2d-manager-1.0.3-debian13-amd64.iso`. Il se trouve dans la page **Releases** du dépôt GitHub, ou vous pouvez le construire vous-même (section 9).
+1. Récupérez `mcie-7d2d-manager-1.0.4-debian13-amd64.iso`. Il se trouve dans la page **Releases** du dépôt GitHub, ou vous pouvez le construire vous-même (section 9).
 2. Copiez-le sur une clé USB de 2 Go ou plus. **Le contenu de la clé sera effacé.**
    - Sous Windows : [Rufus](https://rufus.ie) (mode **DD** si demandé) ou balenaEtcher.
-   - Sous Linux : `sudo dd if=mcie-7d2d-manager-1.0.3-debian13-amd64.iso of=/dev/sdX bs=4M status=progress oflag=sync`
+   - Sous Linux : `sudo dd if=mcie-7d2d-manager-1.0.4-debian13-amd64.iso of=/dev/sdX bs=4M status=progress oflag=sync`
 3. Démarrez le serveur sur la clé (F12, F11, F8 ou Échap selon la carte mère). L'ISO démarre en BIOS comme en UEFI.
 
 ## 5. Installation pas à pas
@@ -131,7 +131,7 @@ Le serveur démarre ensuite. Le premier lancement prend 2 à 10 minutes, plus si
 
 ## 7. Le panneau web
 
-Ouvrez `http://<adresse-du-serveur>:8091` et connectez-vous avec l'utilisateur `admin`.
+Ouvrez `http://<adresse-du-serveur>:8090` et connectez-vous avec l'utilisateur `admin`.
 
 | Onglet | Contenu |
 |---|---|
@@ -164,7 +164,7 @@ Ouvrez `http://<adresse-du-serveur>:8091` et connectez-vous avec l'utilisateur `
 | 26901 à 26903 | UDP | Jeu | ✅ Oui |
 | 8081 | TCP | Console telnet | ❌ Non |
 | 8080 | TCP | Tableau de bord intégré au jeu | ❌ Non (sauf derrière un proxy) |
-| 8091 | TCP | Panneau MCIE | ❌ Non, réseau local ou VPN uniquement |
+| 8090 | TCP | Panneau MCIE | ❌ Non, réseau local ou VPN uniquement |
 
 Donnez une **adresse IP fixe** au serveur (bail DHCP réservé). Si un routeur se trouve derrière la box (double NAT), redirigez les ports sur la box **et** sur le routeur.
 
@@ -172,9 +172,9 @@ Donnez une **adresse IP fixe** au serveur (bail DHCP réservé). Si un routeur s
 
 ## 9. Installer sans l'ISO / construire l'ISO
 
-**Sur une Debian 13 existante** (fichier `telechargements/mcie-7d2d-manager-1.0.3-debian13.zip` du dépôt ou de la Release) :
+**Sur une Debian 13 existante** (fichier `telechargements/mcie-7d2d-manager-1.0.4-debian13.zip` du dépôt ou de la Release) :
 ```bash
-unzip mcie-7d2d-manager-1.0.3-debian13.zip && cd mcie-7d2d-manager-1.0.3
+unzip mcie-7d2d-manager-1.0.4-debian13.zip && cd mcie-7d2d-manager-1.0.4
 sudo sh install.sh --with-game --players 8 --world RWG:8192 --crossplay --start
 ```
 Relancer `sudo sh install.sh` plus tard **met à jour** le panneau. La configuration, les mots de passe et les sauvegardes sont conservés.

@@ -32,7 +32,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlparse
 
-VERSION = "1.0.3"
+VERSION = "1.0.4"
 PRODUCT = "MCIE 7D2D Manager"
 APPID = "294420"
 BASE = Path(__file__).resolve().parent
@@ -43,7 +43,7 @@ LAUNCH_PATH = DATA / "launch.json"
 
 DEFAULT_CONF = {
     "listen": "0.0.0.0",
-    "port": 8091,
+    "port": 8090,
     "user": "admin",
     "password_hash": "",
     "salt": "",

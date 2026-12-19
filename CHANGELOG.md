@@ -1,5 +1,8 @@
 # Historique des versions
 
+## 1.0.4
+- Panneau web sur un port propre à chaque projet : 8090/TCP (au lieu de 8091). La mise à jour d'une installation existante (`sudo sh install.sh`) applique le nouveau port automatiquement.
+
 ## 1.0.3
 - Clavier : la disposition est demandée pendant l'installation de l'ISO, avec Français (AZERTY) présélectionné ; elle est appliquée au système installé (paquets console-setup et keyboard-configuration) et l'assistant du premier démarrage l'affiche, permet de la tester et de la changer avant la saisie des mots de passe.
 - Correction : le numéro de version n'est plus remplacé par celui de Debian dans l'installation.
