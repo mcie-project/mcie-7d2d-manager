@@ -15,4 +15,4 @@
 
 **Image d'aperçu (Social preview)** : dans **Settings → General → Social preview → Edit**, envoyez `artwork/banner-1600x420.png`. Elle s'affiche quand le lien est partagé.
 
-**Release** : titre `MCIE 7 Days to Die Manager 1.0.4 — ISO Debian 13`, tag `v1.0.4`, description = contenu de `docs/RELEASE.md`. Voir `PUBLIER.md`.
+**Release** : titre `MCIE 7 Days to Die Manager 1.0.5 — ISO Debian 13`, tag `v1.0.5`, description = contenu de `docs/RELEASE.md`. Voir `PUBLIER.md`.

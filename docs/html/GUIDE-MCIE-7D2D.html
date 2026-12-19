@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="generator" content="pandoc" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <title>MCIE 7D2D Manager 1.0.4 — Guide</title>
+  <title>MCIE 7D2D Manager 1.0.5 — Guide</title>
   <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -359,7 +359,7 @@ joueurs doivent aussi avoir la même version du jeu que le serveur.</p>
 <hr />
 <h2 id="créer-la-clé-usb">4. Créer la clé USB</h2>
 <ol type="1">
-<li>Récupérez <code>mcie-7d2d-manager-1.0.4-debian13-amd64.iso</code>.
+<li>Récupérez <code>mcie-7d2d-manager-1.0.5-debian13-amd64.iso</code>.
 Il se trouve dans la page <strong>Releases</strong> du dépôt GitHub, ou
 vous pouvez le construire vous-même (section 9).</li>
 <li>Copiez-le sur une clé USB de 2 Go ou plus. <strong>Le contenu de la
@@ -368,7 +368,7 @@ clé sera effacé.</strong>
 <li>Sous Windows : <a href="https://rufus.ie">Rufus</a> (mode
 <strong>DD</strong> si demandé) ou balenaEtcher.</li>
 <li>Sous Linux :
-<code>sudo dd if=mcie-7d2d-manager-1.0.4-debian13-amd64.iso of=/dev/sdX bs=4M status=progress oflag=sync</code></li>
+<code>sudo dd if=mcie-7d2d-manager-1.0.5-debian13-amd64.iso of=/dev/sdX bs=4M status=progress oflag=sync</code></li>
 </ul></li>
 <li>Démarrez le serveur sur la clé (F12, F11, F8 ou Échap selon la carte
 mère). L’ISO démarre en BIOS comme en UEFI.</li>
@@ -583,9 +583,9 @@ redirigez les ports sur la box <strong>et</strong> sur le routeur.</p>
 <h2 id="installer-sans-liso-construire-liso">9. Installer sans l’ISO /
 construire l’ISO</h2>
 <p><strong>Sur une Debian 13 existante</strong> (fichier
-<code>telechargements/mcie-7d2d-manager-1.0.4-debian13.zip</code> du
+<code>telechargements/mcie-7d2d-manager-1.0.5-debian13.zip</code> du
 dépôt ou de la Release) :</p>
-<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">unzip</span> mcie-7d2d-manager-1.0.4-debian13.zip <span class="kw">&amp;&amp;</span> <span class="bu">cd</span> mcie-7d2d-manager-1.0.4</span>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">unzip</span> mcie-7d2d-manager-1.0.5-debian13.zip <span class="kw">&amp;&amp;</span> <span class="bu">cd</span> mcie-7d2d-manager-1.0.5</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> sh install.sh <span class="at">--with-game</span> <span class="at">--players</span> 8 <span class="at">--world</span> RWG:8192 <span class="at">--crossplay</span> <span class="at">--start</span></span></code></pre></div>
 <p>Relancer <code>sudo sh install.sh</code> plus tard <strong>met à
 jour</strong> le panneau. La configuration, les mots de passe et les
@@ -698,5 +698,61 @@ Suivez-la dans l’onglet Journaux.</td>
 </tr>
 </tbody>
 </table>
+<h2 id="le-serveur-napparaît-pas-apparaît-en-double-ou-délai-dépassé-en-ligne">12.
+Le serveur n’apparaît pas, apparaît en double ou « délai dépassé » en
+ligne</h2>
+<p><strong>Le nom ou le nombre de joueurs n’est pas celui du
+panneau.</strong> Utilisez <strong>« Enregistrer et redémarrer
+»</strong>. Si vous cliquez seulement sur « Enregistrer » pendant que le
+serveur tourne, les réglages sont appliqués au <strong>prochain
+démarrage</strong>. Depuis la version de décembre 2026, le panneau les
+réapplique automatiquement juste avant chaque démarrage : il vérifie
+serverconfig.xml et le recopie dans le dossier du serveur.</p>
+<p><strong>Le serveur apparaît deux fois dans la liste LAN.</strong>
+Vérifiez que la machine n’a qu’une adresse IP sur le réseau local, avec
+une réservation DHCP sur le routeur.</p>
+<p><strong>« Délai dépassé » en se connectant en ligne.</strong> Dans
+presque tous les cas, le problème vient du réseau, pas du serveur :</p>
+<ol type="1">
+<li><strong>Le serveur est-il démarré ?</strong> Regardez le tableau de
+bord du panneau (port 8090) : l’état doit être « en marche » et le
+journal ne doit pas montrer d’erreur. Le premier démarrage d’un monde
+aléatoire peut prendre plusieurs minutes.</li>
+<li><strong>Testez d’abord sur le réseau local</strong>, avec l’adresse
+locale du serveur (par exemple 192.168.0.x). Si cela fonctionne en
+local, le serveur va bien et le problème vient des redirections de
+ports.</li>
+<li><strong>Ne testez pas l’adresse publique depuis votre propre
+réseau.</strong> Beaucoup de box ne savent pas renvoyer vers l’intérieur
+une connexion faite à leur propre adresse publique (« NAT loopback » ou
+« hairpinning »). Le résultat est un « délai dépassé » alors que tout
+fonctionne. Testez depuis l’extérieur : un ami, ou votre PC en partage
+de connexion 4G ou 5G.</li>
+<li><strong>Redirigez les ports</strong> 26900/TCP, 26900/UDP et 26901 à
+26903/UDP vers l’adresse locale du serveur.
+<ul>
+<li><strong>Double routeur (Freebox + routeur TP-Link) :</strong> il
+faut deux redirections. Sur la <strong>Freebox</strong>, redirigez ces
+ports vers l’<strong>adresse WAN du TP-Link</strong> ; une autre
+solution est de mettre le TP-Link en DMZ de la Freebox. Sur le
+<strong>TP-Link</strong> (192.168.0.254), dans <em>Transfert NAT ›
+Serveurs virtuels</em>, redirigez les mêmes ports vers l’<strong>adresse
+locale du serveur</strong>.</li>
+<li>Donnez au serveur une <strong>adresse fixe</strong> : réservation
+DHCP sur le TP-Link.</li>
+</ul></li>
+<li><strong>Freebox en IP partagée (« IPv4 full-stack » désactivé)
+:</strong> les redirections de ports ne fonctionnent pas. Dans l’espace
+abonné Free, demandez une <strong>IPv4 fullstack</strong> (gratuit),
+puis redémarrez la Freebox.</li>
+<li><strong>Connexion directe :</strong> dans 7 Days to Die, menu
+Rejoindre une partie › Se connecter à une IP, <code>IP-PUBLIQUE</code>
+et port <code>26900</code>.</li>
+<li><strong>Pare-feu :</strong> Debian n’en installe pas par défaut. Si
+vous en avez ajouté un, ouvrez les mêmes ports.</li>
+</ol>
+<p>Le portail de MCIE Dedicated Server Volume 1 (port 6090) affiche un
+<strong>diagnostic réseau</strong> : adresse locale, adresse publique et
+ports réellement ouverts par chaque serveur.</p>
 </body>
 </html>

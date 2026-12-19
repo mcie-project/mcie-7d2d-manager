@@ -14,7 +14,7 @@
 set -euo pipefail
 
 PRODUCT="MCIE 7D2D Manager"
-VERSION="1.0.4"
+VERSION="1.0.5"
 SRC="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 APP_DIR=/opt/mcie-7d2d-manager
 CONF_DIR=/etc/mcie-7d2d
@@ -239,6 +239,10 @@ Wants=network-online.target
 Type=simple
 User=$GAME_USER
 Group=$GAME_USER
+Environment=MCIE_7D2D_CONF=$CONF_DIR/panel.json
+Environment=MCIE_7D2D_DATA=$DATA_DIR
+# avant chaque démarrage : vérifie serverconfig.xml (nom, joueurs…), le recopie et régénère start.sh
+ExecStartPre=/usr/bin/python3 $APP_DIR/app.py --prepare-start
 ExecStart=$DATA_DIR/start.sh
 LimitNOFILE=100000
 Restart=on-failure

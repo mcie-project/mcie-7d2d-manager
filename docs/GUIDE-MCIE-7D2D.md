@@ -92,10 +92,10 @@ Si une seule condition manque, les joueurs PC entrent quand même, mais **les co
 
 ## 4. Créer la clé USB
 
-1. Récupérez `mcie-7d2d-manager-1.0.4-debian13-amd64.iso`. Il se trouve dans la page **Releases** du dépôt GitHub, ou vous pouvez le construire vous-même (section 9).
+1. Récupérez `mcie-7d2d-manager-1.0.5-debian13-amd64.iso`. Il se trouve dans la page **Releases** du dépôt GitHub, ou vous pouvez le construire vous-même (section 9).
 2. Copiez-le sur une clé USB de 2 Go ou plus. **Le contenu de la clé sera effacé.**
    - Sous Windows : [Rufus](https://rufus.ie) (mode **DD** si demandé) ou balenaEtcher.
-   - Sous Linux : `sudo dd if=mcie-7d2d-manager-1.0.4-debian13-amd64.iso of=/dev/sdX bs=4M status=progress oflag=sync`
+   - Sous Linux : `sudo dd if=mcie-7d2d-manager-1.0.5-debian13-amd64.iso of=/dev/sdX bs=4M status=progress oflag=sync`
 3. Démarrez le serveur sur la clé (F12, F11, F8 ou Échap selon la carte mère). L'ISO démarre en BIOS comme en UEFI.
 
 ## 5. Installation pas à pas
@@ -172,9 +172,9 @@ Donnez une **adresse IP fixe** au serveur (bail DHCP réservé). Si un routeur s
 
 ## 9. Installer sans l'ISO / construire l'ISO
 
-**Sur une Debian 13 existante** (fichier `telechargements/mcie-7d2d-manager-1.0.4-debian13.zip` du dépôt ou de la Release) :
+**Sur une Debian 13 existante** (fichier `telechargements/mcie-7d2d-manager-1.0.5-debian13.zip` du dépôt ou de la Release) :
 ```bash
-unzip mcie-7d2d-manager-1.0.4-debian13.zip && cd mcie-7d2d-manager-1.0.4
+unzip mcie-7d2d-manager-1.0.5-debian13.zip && cd mcie-7d2d-manager-1.0.5
 sudo sh install.sh --with-game --players 8 --world RWG:8192 --crossplay --start
 ```
 Relancer `sudo sh install.sh` plus tard **met à jour** le panneau. La configuration, les mots de passe et les sauvegardes sont conservés.
@@ -218,3 +218,23 @@ sudo -u sdtd MCIE_7D2D_CONF=/etc/mcie-7d2d/panel.json MCIE_7D2D_DATA=/var/lib/mc
 | Le serveur s'arrête tout seul | Il manque probablement de RAM. Vérifiez le calculateur, réduisez le monde, les joueurs ou les mods, ou ajoutez de la RAM ou du swap. |
 | La console répond « Connexion impossible » | Le serveur est arrêté ou encore en démarrage, ou `TelnetEnabled` est désactivé. |
 | Premier démarrage très long | La génération d'un monde aléatoire peut prendre 5 à 20 minutes. Suivez-la dans l'onglet Journaux. |
+
+## 12. Le serveur n'apparaît pas, apparaît en double ou « délai dépassé » en ligne
+
+**Le nom ou le nombre de joueurs n'est pas celui du panneau.** Utilisez **« Enregistrer et redémarrer »**. Si vous cliquez seulement sur « Enregistrer » pendant que le serveur tourne, les réglages sont appliqués au **prochain démarrage**. Depuis la version de décembre 2026, le panneau les réapplique automatiquement juste avant chaque démarrage : il vérifie serverconfig.xml et le recopie dans le dossier du serveur.
+
+**Le serveur apparaît deux fois dans la liste LAN.** Vérifiez que la machine n'a qu'une adresse IP sur le réseau local, avec une réservation DHCP sur le routeur.
+
+**« Délai dépassé » en se connectant en ligne.** Dans presque tous les cas, le problème vient du réseau, pas du serveur :
+
+1. **Le serveur est-il démarré ?** Regardez le tableau de bord du panneau (port 8090) : l'état doit être « en marche » et le journal ne doit pas montrer d'erreur. Le premier démarrage d'un monde aléatoire peut prendre plusieurs minutes.
+2. **Testez d'abord sur le réseau local**, avec l'adresse locale du serveur (par exemple 192.168.0.x). Si cela fonctionne en local, le serveur va bien et le problème vient des redirections de ports.
+3. **Ne testez pas l'adresse publique depuis votre propre réseau.** Beaucoup de box ne savent pas renvoyer vers l'intérieur une connexion faite à leur propre adresse publique (« NAT loopback » ou « hairpinning »). Le résultat est un « délai dépassé » alors que tout fonctionne. Testez depuis l'extérieur : un ami, ou votre PC en partage de connexion 4G ou 5G.
+4. **Redirigez les ports** 26900/TCP, 26900/UDP et 26901 à 26903/UDP vers l'adresse locale du serveur.
+   - **Double routeur (Freebox + routeur TP-Link) :** il faut deux redirections. Sur la **Freebox**, redirigez ces ports vers l'**adresse WAN du TP-Link** ; une autre solution est de mettre le TP-Link en DMZ de la Freebox. Sur le **TP-Link** (192.168.0.254), dans *Transfert NAT › Serveurs virtuels*, redirigez les mêmes ports vers l'**adresse locale du serveur**.
+   - Donnez au serveur une **adresse fixe** : réservation DHCP sur le TP-Link.
+5. **Freebox en IP partagée (« IPv4 full-stack » désactivé) :** les redirections de ports ne fonctionnent pas. Dans l'espace abonné Free, demandez une **IPv4 fullstack** (gratuit), puis redémarrez la Freebox.
+6. **Connexion directe :** dans 7 Days to Die, menu Rejoindre une partie › Se connecter à une IP, `IP-PUBLIQUE` et port `26900`.
+7. **Pare-feu :** Debian n'en installe pas par défaut. Si vous en avez ajouté un, ouvrez les mêmes ports.
+
+Le portail de MCIE Dedicated Server Volume 1 (port 6090) affiche un **diagnostic réseau** : adresse locale, adresse publique et ports réellement ouverts par chaque serveur.

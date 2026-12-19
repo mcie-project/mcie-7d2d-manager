@@ -32,7 +32,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlparse
 
-VERSION = "1.0.4"
+VERSION = "1.0.5"
 PRODUCT = "MCIE 7D2D Manager"
 APPID = "294420"
 BASE = Path(__file__).resolve().parent
@@ -641,6 +641,37 @@ def ask_password(from_stdin):
     return pw
 
 
+def prepare_start():
+    """Lancé par systemd avant chaque démarrage (ExecStartPre) :
+    - vérifie que serverconfig.xml est valide (sinon, reprend la dernière sauvegarde valide,
+      pour que le serveur ne démarre pas avec les réglages par défaut « My Game Host ») ;
+    - recopie la configuration dans le dossier du serveur (serverconfig.xml) ;
+    - régénère start.sh."""
+    cfg = config_file()
+    msgs = []
+    try:
+        validate_xml(read_text(cfg))
+    except ValueError as e:
+        msgs.append(f"serverconfig.xml invalide ({e})")
+        for name in list_backups():
+            b = DATA / "backups" / f"{name}.xml"
+            try:
+                validate_xml(read_text(b))
+            except ValueError:
+                continue
+            shutil.copy2(b, cfg)
+            msgs.append(f"sauvegarde {name} reprise")
+            break
+    try:
+        dst = server_dir() / "serverconfig.xml"
+        if server_dir().is_dir() and cfg.resolve() != dst.resolve() and cfg.is_file():
+            shutil.copy2(cfg, dst)
+    except OSError as e:
+        msgs.append(f"copie dans le dossier du serveur impossible : {e}")
+    write_start_script()
+    return msgs
+
+
 def main():
     ap = argparse.ArgumentParser(description=PRODUCT)
     ap.add_argument("--setup", action="store_true", help="configuration initiale")
@@ -652,7 +683,15 @@ def main():
     ap.add_argument("--set-prop", nargs=2, action="append", metavar=("NOM", "VALEUR"),
                     help="modifie une propriété du serverconfig.xml")
     ap.add_argument("--write-start", action="store_true", help="régénère start.sh")
+    ap.add_argument("--prepare-start", action="store_true",
+                    help="avant chaque démarrage : vérifie et recopie serverconfig.xml, régénère start.sh")
     a = ap.parse_args()
+
+    if a.prepare_start:
+        for m in prepare_start():
+            print(m)
+        print("Prêt : " + str(config_file()))
+        return
 
     if a.set_prop:
         p = config_file()
