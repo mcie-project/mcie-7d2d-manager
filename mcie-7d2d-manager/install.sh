@@ -14,7 +14,7 @@
 set -euo pipefail
 
 PRODUCT="MCIE 7D2D Manager"
-VERSION="1.0.2"
+VERSION="1.0.3"
 SRC="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 APP_DIR=/opt/mcie-7d2d-manager
 CONF_DIR=/etc/mcie-7d2d
@@ -54,9 +54,11 @@ die()  { echo "  ${c_err}✖ $*${c_0}" >&2; exit 1; }
 
 [[ $EUID -eq 0 ]] || die "Lancez ce script en root : sudo sh install.sh"
 [[ "$(dpkg --print-architecture)" == "amd64" ]] || die "Seule l'architecture amd64 (64 bits) est prise en charge."
-. /etc/os-release
-if [[ "${ID:-}" != "debian" || "${VERSION_ID:-}" != "13" ]]; then
-  warn "Système détecté : ${PRETTY_NAME:-inconnu}. Ce projet est prévu pour Debian 13."
+# lu dans un sous-shell : /etc/os-release définit aussi VERSION
+read -r OS_ID OS_VER < <(. /etc/os-release; echo "${ID:-?} ${VERSION_ID:-?}")
+OS_NAME=$(. /etc/os-release; echo "${PRETTY_NAME:-inconnu}")
+if [[ "$OS_ID" != "debian" || "$OS_VER" != "13" ]]; then
+  warn "Système détecté : $OS_NAME. Ce projet est prévu pour Debian 13."
   [[ $ASSUME_YES -eq 1 ]] || { read -rp "  Continuer quand même ? [o/N] " r; [[ "$r" =~ ^[oOyY]$ ]] || exit 1; }
 fi
 

@@ -1,6 +1,6 @@
 [Unit]
 Description=MCIE 7D2D Manager - assistant du premier démarrage
-After=network-online.target systemd-user-sessions.service
+After=network-online.target systemd-user-sessions.service keyboard-setup.service console-setup.service
 Wants=network-online.target
 Before=getty@tty1.service
 ConditionPathExists=!/etc/mcie-7d2d/firstboot.done

@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="generator" content="pandoc" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <title>MCIE 7D2D Manager 1.0.2 — Guide</title>
+  <title>MCIE 7D2D Manager 1.0.3 — Guide</title>
   <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -118,10 +118,10 @@ ensuite depuis un navigateur.</p>
 <tbody>
 <tr class="odd">
 <td><strong>ISO MCIE 7D2D Manager</strong></td>
-<td>Installe Debian 13 déjà préparé (français, clavier, fuseau horaire).
-Avant le partitionnement, elle affiche les besoins matériels, demande le
-cross-play, le nombre de joueurs et le monde, puis calcule la RAM
-nécessaire.</td>
+<td>Installe Debian 13 déjà préparé (français, fuseau horaire ; clavier
+au choix, AZERTY français par défaut). Avant le partitionnement, elle
+affiche les besoins matériels, demande le cross-play, le nombre de
+joueurs et le monde, puis calcule la RAM nécessaire.</td>
 </tr>
 <tr class="even">
 <td><strong>Assistant du premier démarrage</strong></td>
@@ -359,7 +359,7 @@ joueurs doivent aussi avoir la même version du jeu que le serveur.</p>
 <hr />
 <h2 id="créer-la-clé-usb">4. Créer la clé USB</h2>
 <ol type="1">
-<li>Récupérez <code>mcie-7d2d-manager-1.0.2-debian13-amd64.iso</code>.
+<li>Récupérez <code>mcie-7d2d-manager-1.0.3-debian13-amd64.iso</code>.
 Il se trouve dans la page <strong>Releases</strong> du dépôt GitHub, ou
 vous pouvez le construire vous-même (section 9).</li>
 <li>Copiez-le sur une clé USB de 2 Go ou plus. <strong>Le contenu de la
@@ -368,7 +368,7 @@ clé sera effacé.</strong>
 <li>Sous Windows : <a href="https://rufus.ie">Rufus</a> (mode
 <strong>DD</strong> si demandé) ou balenaEtcher.</li>
 <li>Sous Linux :
-<code>sudo dd if=mcie-7d2d-manager-1.0.2-debian13-amd64.iso of=/dev/sdX bs=4M status=progress oflag=sync</code></li>
+<code>sudo dd if=mcie-7d2d-manager-1.0.3-debian13-amd64.iso of=/dev/sdX bs=4M status=progress oflag=sync</code></li>
 </ul></li>
 <li>Démarrez le serveur sur la clé (F12, F11, F8 ou Échap selon la carte
 mère). L’ISO démarre en BIOS comme en UEFI.</li>
@@ -377,9 +377,14 @@ mère). L’ISO démarre en BIOS comme en UEFI.</li>
 <ol type="1">
 <li><strong>Menu de démarrage</strong> : choisissez « Installer MCIE
 7D2D Manager (graphique) ».</li>
-<li>Langue, clavier et fuseau horaire sont <strong>préréglés en
-français</strong>. Le nom de machine proposé est
-<code>mcie-7d2d</code>.</li>
+<li>Langue et fuseau horaire sont préréglés en français. Clavier :
+pendant l’installation, la disposition du clavier est demandée avec
+<strong>Français (AZERTY)</strong> déjà sélectionné : appuyez sur Entrée
+pour garder l’AZERTY, ou choisissez la disposition du clavier de votre
+ordinateur (Belge, Suisse romande, Canadien français, QWERTY…). Ce choix
+est appliqué au système installé, et l’assistant du premier démarrage le
+vérifie avant de demander les mots de passe (test et changement
+possibles). Le nom de machine proposé est <code>mcie-7d2d</code>.</li>
 <li><strong>Mots de passe</strong> : l’installeur demande le mot de
 passe <code>root</code> puis crée votre compte utilisateur.</li>
 <li><strong>Écrans MCIE</strong>, avant le partitionnement :
@@ -578,9 +583,9 @@ redirigez les ports sur la box <strong>et</strong> sur le routeur.</p>
 <h2 id="installer-sans-liso-construire-liso">9. Installer sans l’ISO /
 construire l’ISO</h2>
 <p><strong>Sur une Debian 13 existante</strong> (fichier
-<code>telechargements/mcie-7d2d-manager-1.0.2-debian13.zip</code> du
+<code>telechargements/mcie-7d2d-manager-1.0.3-debian13.zip</code> du
 dépôt ou de la Release) :</p>
-<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">unzip</span> mcie-7d2d-manager-1.0.2-debian13.zip <span class="kw">&amp;&amp;</span> <span class="bu">cd</span> mcie-7d2d-manager-1.0.2</span>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">unzip</span> mcie-7d2d-manager-1.0.3-debian13.zip <span class="kw">&amp;&amp;</span> <span class="bu">cd</span> mcie-7d2d-manager-1.0.3</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> sh install.sh <span class="at">--with-game</span> <span class="at">--players</span> 8 <span class="at">--world</span> RWG:8192 <span class="at">--crossplay</span> <span class="at">--start</span></span></code></pre></div>
 <p>Relancer <code>sudo sh install.sh</code> plus tard <strong>met à
 jour</strong> le panneau. La configuration, les mots de passe et les

@@ -14,6 +14,43 @@ W=74
 
 chvt 1 2>/dev/null || true
 clear
+
+# --- Clavier : le même que pendant l'installation (AZERTY français par défaut)
+kbd_apply() { setupcon --force --save >/dev/null 2>&1 || setupcon >/dev/null 2>&1 || true; }
+kbd_name() {
+  local l v
+  l=$(sed -n 's/^XKBLAYOUT="\{0,1\}\([^"]*\)"\{0,1\}/\1/p' /etc/default/keyboard 2>/dev/null | head -n1)
+  v=$(sed -n 's/^XKBVARIANT="\{0,1\}\([^"]*\)"\{0,1\}/\1/p' /etc/default/keyboard 2>/dev/null | head -n1)
+  case "$l" in
+    fr) case "$v" in bepo*) echo "Français BÉPO";; "") echo "Français (AZERTY)";; *) echo "Français (AZERTY, $v)";; esac ;;
+    be) echo "Belge (AZERTY)";; ch) [[ $v == fr* ]] && echo "Suisse romande (QWERTZ)" || echo "Suisse (QWERTZ)";;
+    ca) echo "Canadien français";; us) echo "Anglais US (QWERTY)";; gb) echo "Anglais UK (QWERTY)";;
+    de) echo "Allemand (QWERTZ)";; es) echo "Espagnol";; pt) echo "Portugais";; "") echo "non défini";;
+    *) echo "$l${v:+ ($v)}";;
+  esac
+}
+kbd_apply
+while true; do
+  KB=$(kbd_name)
+  CH=$(whiptail --title "$T" --nocancel --default-item ok --menu \
+"Clavier utilisé par ce serveur : $KB
+
+C'est la disposition choisie pendant l'installation. Elle sert pour
+les mots de passe qui vont être demandés : vérifiez qu'elle correspond
+au clavier branché sur l'ordinateur (en France : AZERTY).
+
+Test : tapez « azerty » ci-dessous avec l'option Tester." 19 $W 3 \
+      ok "Le clavier est correct, continuer" \
+      test "Tester le clavier" \
+      change "Changer de disposition de clavier" 3>&1 1>&2 2>&3) || CH=ok
+  case "$CH" in
+    test) TXT=$(whiptail --title "$T" --inputbox "Tapez quelques lettres et chiffres (ex. : azerty 1234) :" 10 $W 3>&1 1>&2 2>&3) || true
+          whiptail --title "$T" --msgbox "Vous avez tapé : ${TXT:-(rien)}\n\nSi le texte ne correspond pas aux touches pressées, choisissez « Changer de disposition »." 11 $W ;;
+    change) clear; dpkg-reconfigure -f dialog keyboard-configuration </dev/tty1 >/dev/tty1 2>&1 || true
+            kbd_apply ;;
+    *) break ;;
+  esac
+done
 # shellcheck disable=SC1090
 [[ -f $CONF ]] && . "$CONF"
 PLAYERS=${MCIE_PLAYERS:-8}
