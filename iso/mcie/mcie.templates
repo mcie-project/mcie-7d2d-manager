@@ -1,0 +1,73 @@
+Template: mcie/welcome
+Type: note
+Description: Bienvenue dans MCIE 7D2D Manager
+ Ce support installe Debian 13 puis, au premier démarrage, un serveur
+ dédié 7 Days to Die avec son panneau web de configuration.
+ .
+ Configuration matérielle :
+  - Processeur 64 bits, 4 cœurs minimum (fréquence élevée conseillée :
+    la lune de sang sollicite surtout un cœur)
+  - Disque 60 Go minimum (100 Go conseillés, SSD de préférence)
+  - Connexion Internet : le jeu est téléchargé au premier démarrage
+  - Mémoire : dépend du monde et du nombre de joueurs (écrans suivants)
+ .
+ Plateformes : PC Steam, et PS5 / Xbox Series X|S avec le cross-play
+ (8 joueurs maximum, sans mod). PS4, Xbox One et Switch : non.
+
+Template: mcie/crossplay
+Type: boolean
+Default: false
+Description: Accueillir des joueurs PS5 et Xbox Series X|S (cross-play) ?
+ Le cross-play impose : 8 joueurs maximum, anti-triche EasyAntiCheat actif,
+ aucun mod, monde de 8K maximum et des réglages dans les limites autorisées.
+ Les joueurs PC Steam peuvent rejoindre le serveur dans tous les cas.
+ .
+ Ce choix pourra être modifié plus tard dans le panneau web (onglet Cross-play).
+
+Template: mcie/players
+Type: select
+Choices: 2, 4, 6, 8, 12, 16, 24, 32, 50
+Default: 8
+Description: Nombre de joueurs connectés en même temps :
+ Chaque joueur connecté consomme 200 à 400 Mo de mémoire (RAM) : il charge
+ sa zone de la carte, et ses propres zombies pendant la lune de sang.
+ Avec le cross-play consoles, le maximum est de 8 joueurs.
+
+Template: mcie/world
+Type: select
+Choices-C: Navezgane, RWG:6144, RWG:8192, RWG:10240
+Choices: Navezgane - carte fixe 6K (4 Go), Monde aléatoire 6K (4 Go), Monde aléatoire 8K (5 Go), Monde aléatoire 10K (6 Go)
+Default: Navezgane
+Description: Monde du serveur :
+ Entre parenthèses : mémoire occupée par le monde chargé. Un monde aléatoire
+ est généré au premier démarrage (de 5 à 20 minutes). Le cross-play consoles
+ accepte les mondes de 8K maximum.
+
+Template: mcie/requirements
+Type: note
+Description: Configuration nécessaire : ${PLAYERS} joueurs, ${WORLDNAME}
+ Calcul de la mémoire (RAM) :
+  monde ${WORLDNAME}            ${BASE} Go
+  ${PLAYERS} joueurs × 200 à 400 Mo       ${PMIN} à ${PMAX} Go
+  système Debian 13                   1 Go
+ .
+ MINIMUM pour lancer le jeu : ${RAMMIN} Go
+ CONSEILLÉ (+25 %, 8 Go min) : ${RAMREC} Go (soit ${RAMSTD} Go de RAM)
+ .
+ Cette machine : ${RAMHAVE} Go de RAM, ${CPUS} cœur(s).
+ ${VERDICT}
+ ${XPNOTE}
+ .
+ La mémoire augmente avec la durée de la partie et pendant la lune de sang.
+ Les mods en ajoutent aussi (de 250 Mo à plusieurs Go).
+
+Template: mcie/lowram
+Type: boolean
+Default: false
+Description: Mémoire insuffisante : continuer quand même ?
+ Cette machine a ${RAMHAVE} Go de RAM alors que ${RAMMIN} Go sont nécessaires
+ au minimum pour ${PLAYERS} joueurs sur ${WORLDNAME}.
+ .
+ « Non » : revenir au choix des joueurs et du monde.
+ « Oui » : continuer. Un fichier d'échange (swap) sera proposé au premier
+ démarrage, mais le jeu risque d'être lent pendant la lune de sang.
