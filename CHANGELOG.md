@@ -1,5 +1,12 @@
 # Historique des versions
 
+## 1.0.7
+- Correction du « délai dépassé » à la connexion : avant chaque démarrage (--prepare-start), le serveur attend que la machine ait son adresse IP, sa passerelle et un DNS qui répond (jusqu'à 2 minutes). Sans cela, au démarrage de la machine, 7 Days to Die démarrait avant le réseau et sa connexion à Steam et à Epic Online Services échouait.
+- steamclient.so vérifié et réparé avant chaque démarrage (~/.steam/sdk64, ~/.steam/sdk32 et 7DaysToDieServer_Data/Plugins/x86_64). Sans ce fichier, « SteamAPI_Init() failed » : le serveur tourne mais refuse les joueurs Steam.
+- Tableau de bord : nouvelle zone « Connexion des joueurs » (adresse locale, port du jeu réellement à l'écoute en TCP et UDP, erreurs Steam / EOS / port occupé relevées dans le journal). En console : `sudo mcie-diagnostic-7d2d`.
+- Installation : la carte réseau à adresse fixe passe de « allow-hotplug » à « auto » (le démarrage attend le réseau) ; si un pare-feu ufw ou firewalld est actif, les ports 26900/TCP et 26900-26903/UDP sont ouverts ; service du jeu : délai de démarrage porté à 5 minutes.
+- Assistant du premier démarrage : la configuration réseau saisie utilise « auto ».
+
 ## 1.0.6
 - ISO : configuration réseau manuelle obligatoire pendant l'installation (adresse IP fixe, masque, passerelle et DNS demandés ; DHCP désactivé). Un serveur de jeu garde ainsi toujours la même adresse pour les redirections de ports.
 - Premier démarrage : l'assistant affiche la configuration réseau (carte, adresse, passerelle, DNS) et permet de la modifier ; sans Internet, il propose « Modifier la configuration réseau ».

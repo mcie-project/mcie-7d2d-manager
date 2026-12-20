@@ -1,12 +1,12 @@
 <p align="center"><img src="artwork/wallpaper-1920x1080.png" alt="MCIE 7D2D Manager" width="100%"></p>
 
-# MCIE 7D2D Manager 1.0.6 pour Debian 13
+# MCIE 7D2D Manager 1.0.7 pour Debian 13
 
 Serveur dédié **7 Days to Die** complet pour Debian 13 « trixie » : ISO d'installation prête à l'emploi, assistant du premier démarrage, panneau web d'administration en français. Projet communautaire — Serge Martins · Martins & Cie · inframcie.fr
 
 Dépôt : https://github.com/mcie-project/mcie-7d2d-manager · ISO : [Releases](https://github.com/mcie-project/mcie-7d2d-manager/releases) · Problèmes : [Issues](https://github.com/mcie-project/mcie-7d2d-manager/issues) · compte GitHub mcie-project
 
-**Nouveau en 1.0.6** : installation de l'ISO avec configuration réseau manuelle obligatoire (adresse IP fixe, masque, passerelle, DNS ; plus de DHCP), et vérification ou modification du réseau par l'assistant du premier démarrage. **En 1.0.5** : avant chaque démarrage, serverconfig.xml (nom, joueurs…) est vérifié puis recopié dans le dossier du serveur ; une configuration invalide est remplacée par la dernière sauvegarde valide au lieu de démarrer avec « My Game Host » ; nouvelle section de dépannage « délai dépassé ». **En 1.0.4** : le panneau web passe sur le port **8090** (`http://IP:8090`) ; une installation existante passe automatiquement sur ce port lors de la mise à jour. **En 1.0.3** : le clavier de l'installation est celui de l'ordinateur (AZERTY français présélectionné, autre disposition au choix), vérifié au premier démarrage. **En 1.0.2** : construction de l'ISO corrigée (méthode officielle Debian, avec deux méthodes de secours) ; dépôt organisé comme MCIE Mail et MCIE Server (dossier `telechargements/`, documentation HTML et PDF, publication avec `publier/`). Historique : [CHANGELOG.md](CHANGELOG.md).
+**Nouveau en 1.0.7** : correction du « délai dépassé » à la connexion. Le serveur attend que le réseau soit prêt avant de démarrer, et steamclient.so est vérifié puis réparé avant chaque démarrage. Le tableau de bord affiche une zone « Connexion des joueurs » (ports réellement à l'écoute, erreurs Steam / EOS), aussi disponible en console avec `sudo mcie-diagnostic-7d2d`. Si un pare-feu est actif, l'installation ouvre les ports du jeu. **En 1.0.6** : installation de l'ISO avec configuration réseau manuelle obligatoire (adresse IP fixe, masque, passerelle, DNS ; plus de DHCP), et vérification ou modification du réseau par l'assistant du premier démarrage. **En 1.0.5** : avant chaque démarrage, serverconfig.xml (nom, joueurs…) est vérifié puis recopié dans le dossier du serveur ; une configuration invalide est remplacée par la dernière sauvegarde valide au lieu de démarrer avec « My Game Host » ; nouvelle section de dépannage « délai dépassé ». **En 1.0.4** : le panneau web passe sur le port **8090** (`http://IP:8090`) ; une installation existante passe automatiquement sur ce port lors de la mise à jour. **En 1.0.3** : le clavier de l'installation est celui de l'ordinateur (AZERTY français présélectionné, autre disposition au choix), vérifié au premier démarrage. **En 1.0.2** : construction de l'ISO corrigée (méthode officielle Debian, avec deux méthodes de secours) ; dépôt organisé comme MCIE Mail et MCIE Server (dossier `telechargements/`, documentation HTML et PDF, publication avec `publier/`). Historique : [CHANGELOG.md](CHANGELOG.md).
 
 ## Sommaire
 1. [Les sous-projets](#1-les-sous-projets)
@@ -24,8 +24,8 @@ Dépôt : https://github.com/mcie-project/mcie-7d2d-manager · ISO : [Releases](
 
 | Sous-projet | Rôle | Dossier | Adresse |
 |---|---|---|---|
-| MCIE 7D2D Manager 1.0.6 | panneau web d'administration du serveur 7 Days to Die : tout le serverconfig.xml en français avec recherche, vérificateur de cross-play consoles, mods (.zip), console telnet, journaux, copies de sécurité, branche Steam, mise à jour en un clic, calculateur de RAM | `mcie-7d2d-manager/` | http://IP:8090 |
-| ISO MCIE 7D2D Manager | Debian 13 net install + la solution ; écrans de calcul de la RAM dans l'installeur ; assistant du premier démarrage (SteamCMD, jeu, panneau) | `iso/` | `mcie-7d2d-manager-1.0.6-debian13-amd64.iso` |
+| MCIE 7D2D Manager 1.0.7 | panneau web d'administration du serveur 7 Days to Die : tout le serverconfig.xml en français avec recherche, vérificateur de cross-play consoles, mods (.zip), console telnet, journaux, copies de sécurité, branche Steam, mise à jour en un clic, calculateur de RAM | `mcie-7d2d-manager/` | http://IP:8090 |
+| ISO MCIE 7D2D Manager | Debian 13 net install + la solution ; écrans de calcul de la RAM dans l'installeur ; assistant du premier démarrage (SteamCMD, jeu, panneau) | `iso/` | `mcie-7d2d-manager-1.0.7-debian13-amd64.iso` |
 | Documentation | guide complet : Markdown, HTML, PDF | `docs/` | panneau › onglets d'aide |
 
 Composants : Debian 13, SteamCMD (application Steam 294420), systemd (services `7dtd-server` et `mcie-7d2d-panel`). Le panneau est écrit en Python 3, sans dépendance externe.
@@ -42,7 +42,7 @@ Exemple : 8 joueurs sur un monde 8K : **7,6 Go minimum**, **12 Go conseillés** 
 
 **Sur un Debian 13 existant :**
 ```
-unzip mcie-7d2d-manager-1.0.6-debian13.zip && cd mcie-7d2d-manager-1.0.6 && sudo sh install.sh --with-game --players 8 --world RWG:8192 --crossplay --start
+unzip mcie-7d2d-manager-1.0.7-debian13.zip && cd mcie-7d2d-manager-1.0.7 && sudo sh install.sh --with-game --players 8 --world RWG:8192 --crossplay --start
 ```
 Relancer `sudo sh install.sh` met à jour une installation existante (configuration, mots de passe et sauvegardes conservés).
 
@@ -53,9 +53,9 @@ Sur une machine Debian / Ubuntu / WSL :
 sudo apt-get install xorriso cpio gzip curl
 wget https://cdimage.debian.org/debian-cd/current/amd64/iso-cd/debian-13.X.0-amd64-netinst.iso   # dernière 13.x
 bash iso/construire-iso.sh debian-13.X.0-amd64-netinst.iso
-# → dist/mcie-7d2d-manager-1.0.6-debian13-amd64.iso + .sha256 (démarrage BIOS et UEFI)
+# → dist/mcie-7d2d-manager-1.0.7-debian13-amd64.iso + .sha256 (démarrage BIOS et UEFI)
 ```
-Sans cloner le dépôt : le kit `telechargements/mcie-7d2d-manager-iso-kit-1.0.6-debian13.zip` contient tout. **GitHub Actions** : *Actions › ISO › Run workflow*, ou une étiquette `v*` : l'ISO est jointe à la Release. Une ISO dépasse la limite de 100 Mo par fichier de GitHub : elle est publiée dans les Releases ([iso/ISO-RELEASES.md](iso/ISO-RELEASES.md)), pas dans le dépôt.
+Sans cloner le dépôt : le kit `telechargements/mcie-7d2d-manager-iso-kit-1.0.7-debian13.zip` contient tout. **GitHub Actions** : *Actions › ISO › Run workflow*, ou une étiquette `v*` : l'ISO est jointe à la Release. Une ISO dépasse la limite de 100 Mo par fichier de GitHub : elle est publiée dans les Releases ([iso/ISO-RELEASES.md](iso/ISO-RELEASES.md)), pas dans le dépôt.
 
 ## 5. Documentation
 
@@ -72,18 +72,18 @@ Dossier [`telechargements/`](telechargements/) (aussi joint à chaque Release) :
 
 | Fichier | Contenu |
 |---|---|
-| `mcie-7d2d-manager-1.0.6-debian13.zip` | l'application prête à installer sur une Debian 13 existante (`sudo sh install.sh`) |
-| `mcie-7d2d-manager-1.0.6-debian13-documentation-pdf-html.zip` | la documentation en Markdown, HTML et PDF |
-| `mcie-7d2d-manager-iso-kit-1.0.6-debian13.zip` | le kit pour construire l'ISO sur n'importe quelle machine Debian / Ubuntu / WSL |
+| `mcie-7d2d-manager-1.0.7-debian13.zip` | l'application prête à installer sur une Debian 13 existante (`sudo sh install.sh`) |
+| `mcie-7d2d-manager-1.0.7-debian13-documentation-pdf-html.zip` | la documentation en Markdown, HTML et PDF |
+| `mcie-7d2d-manager-iso-kit-1.0.7-debian13.zip` | le kit pour construire l'ISO sur n'importe quelle machine Debian / Ubuntu / WSL |
 | `SHA256SUMS` | sommes de contrôle |
 
 ## 7. Publier sur GitHub
 
 Comme pour MCIE Mail et MCIE Server, avec Git seulement (voir [PUBLIER.md](PUBLIER.md)) :
-- **Windows** : mettez `MCIE-7D2D-Manager-1.0.6-Debian13-depot-github-final.zip` à côté de `publier/publier-github.bat` et double-cliquez dessus. La connexion GitHub s'ouvre dans le navigateur.
-- **Linux** : `sh publier/publier-github.sh MCIE-7D2D-Manager-1.0.6-Debian13-depot-github-final.zip`
+- **Windows** : mettez `MCIE-7D2D-Manager-1.0.7-Debian13-depot-github-final.zip` à côté de `publier/publier-github.bat` et double-cliquez dessus. La connexion GitHub s'ouvre dans le navigateur.
+- **Linux** : `sh publier/publier-github.sh MCIE-7D2D-Manager-1.0.7-Debian13-depot-github-final.zip`
 
-L'étiquette `v1.0.6` envoyée par le script lance la construction de l'ISO ; la Release est créée toute seule avec l'ISO et les téléchargements.
+L'étiquette `v1.0.7` envoyée par le script lance la construction de l'ISO ; la Release est créée toute seule avec l'ISO et les téléchargements.
 
 ## 8. Arborescence du dépôt
 
