@@ -1,11 +1,17 @@
 # Historique des versions
 
+## 2.0.0
+- Dépôt simplifié : moins de fichiers (README unique, plus de doublons .txt ni de zips dans le dépôt) ; la documentation HTML/PDF, les zips et l'ISO sont fabriqués par GitHub Actions (workflow unique « Release ») et joints à la Release. Les anciennes versions restent disponibles : historique, étiquettes v1.x et Releases conservés.
+- Publication corrigée : un seul script publier-github.bat / .sh pour les quatre projets ; chaque zip est publié dans SON dépôt, reconnu d'après le contenu du zip (avant, des scripts de même nom pouvaient se remplacer dans Téléchargements et tout envoyer vers ARK Server Manager). Le script rétablit l'historique des anciennes versions s'il avait été retiré. Fichier .bat avec fins de ligne Windows (CRLF).
+- Reprend toutes les corrections de la 1.0.7 (réglages conservés au redémarrage, personnages enregistrés avant chaque arrêt, message Steam corrigé, réseau local, clavier identique à chaque démarrage).
+
 ## 1.0.7
-- Correction du « délai dépassé » à la connexion : avant chaque démarrage (--prepare-start), le serveur attend que la machine ait son adresse IP, sa passerelle et un DNS qui répond (jusqu'à 2 minutes). Sans cela, au démarrage de la machine, 7 Days to Die démarrait avant le réseau et sa connexion à Steam et à Epic Online Services échouait.
-- steamclient.so vérifié et réparé avant chaque démarrage (~/.steam/sdk64, ~/.steam/sdk32 et 7DaysToDieServer_Data/Plugins/x86_64). Sans ce fichier, « SteamAPI_Init() failed » : le serveur tourne mais refuse les joueurs Steam.
-- Tableau de bord : nouvelle zone « Connexion des joueurs » (adresse locale, port du jeu réellement à l'écoute en TCP et UDP, erreurs Steam / EOS / port occupé relevées dans le journal). En console : `sudo mcie-diagnostic-7d2d`.
-- Installation : la carte réseau à adresse fixe passe de « allow-hotplug » à « auto » (le démarrage attend le réseau) ; si un pare-feu ufw ou firewalld est actif, les ports 26900/TCP et 26900-26903/UDP sont ouverts ; service du jeu : délai de démarrage porté à 5 minutes.
-- Assistant du premier démarrage : la configuration réseau saisie utilise « auto ».
+- Message Steam au démarrage corrigé (« [S_API FAIL] SteamAPI_Init() failed », « steamclient.so » introuvable) : avant chaque démarrage, steam_appid.txt (251570) est créé et ~/.steam/sdk64 et sdk32 pointent vers le steamclient.so de SteamCMD ou du jeu ; le serveur s'authentifie correctement auprès de Steam (liste des serveurs, LAN, identité des joueurs).
+- Personnages conservés : avant chaque arrêt (panneau, portail, extinction), le monde est enregistré et le serveur arrêté proprement par telnet (saveworld puis shutdown, ExecStop). Un arrêt brutal pouvait faire perdre le personnage.
+- PersistentPlayerProfiles activé (chaque joueur retrouve toujours le même personnage), UserDataFolder fixé et GameName toujours écrit : ajoutés automatiquement avant le démarrage s'ils manquent, sans changer la partie existante.
+- Copie de sécurité des personnages (dossiers Player) avant chaque démarrage, 10 dernières gardées dans /var/lib/mcie-7d2d/sauvegardes-personnages. Avertissement dans le panneau : changer le nom de la partie, le monde, la graine ou la taille démarre une nouvelle partie.
+- Réseau local : nouvelle ligne « Réseau local (LAN) » dans le tableau de bord (adresse, port, onglet LAN ou « Se connecter à l'IP ») ; fichier ports.json lu par le portail du Volume 1.
+- Clavier identique à chaque démarrage : la disposition choisie à l'installation de l'ISO (AZERTY français par défaut) est réappliquée par le service mcie-clavier sur toutes les consoles, et enregistrée dans l'initramfs ; elle ne revient plus en QWERTY.
 
 ## 1.0.6
 - ISO : configuration réseau manuelle obligatoire pendant l'installation (adresse IP fixe, masque, passerelle et DNS demandés ; DHCP désactivé). Un serveur de jeu garde ainsi toujours la même adresse pour les redirections de ports.
