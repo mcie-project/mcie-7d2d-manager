@@ -1,6 +1,6 @@
 <p align="center"><img src="artwork/wallpaper-1920x1080.png" alt="MCIE 7D2D Manager" width="100%"></p>
 
-# MCIE 7D2D Manager 2.0.0 pour Debian 13
+# MCIE 7D2D Manager 2.0.1 pour Debian 13
 
 Serveur dédié **7 Days to Die** pour Debian 13 « trixie » : ISO d'installation prête à l'emploi, assistant du premier démarrage et **panneau web** `http://IP:8090` en français (utilisateur `admin`).
 
@@ -12,10 +12,10 @@ Tout est dans les **[Releases](https://github.com/mcie-project/mcie-7d2d-manager
 
 | Fichier | Pour |
 |---|---|
-| `mcie-7d2d-manager-2.0.0-debian13-amd64.iso` | installer une machine neuve (clé USB : Rufus en mode DD, Ventoy ou `dd`) |
-| `mcie-7d2d-manager-2.0.0-debian13.zip` | installer sur une Debian 13 existante |
-| `mcie-7d2d-manager-2.0.0-debian13-documentation-pdf-html.zip` | le guide en HTML et PDF |
-| `mcie-7d2d-manager-iso-kit-2.0.0-debian13.zip` | construire l'ISO soi-même |
+| `mcie-7d2d-manager-2.0.1-debian13-amd64.iso` | installer une machine neuve (clé USB : Rufus en mode DD, Ventoy ou `dd`) |
+| `mcie-7d2d-manager-2.0.1-debian13.zip` | installer sur une Debian 13 existante |
+| `mcie-7d2d-manager-2.0.1-debian13-documentation-pdf-html.zip` | le guide en HTML et PDF |
+| `mcie-7d2d-manager-iso-kit-2.0.1-debian13.zip` | construire l'ISO soi-même |
 
 ## Installer
 
@@ -23,7 +23,7 @@ Tout est dans les **[Releases](https://github.com/mcie-project/mcie-7d2d-manager
 
 **Sur une Debian 13 existante :**
 ```
-unzip mcie-7d2d-manager-2.0.0-debian13.zip && cd mcie-7d2d-manager-2.0.0
+unzip mcie-7d2d-manager-2.0.1-debian13.zip && cd mcie-7d2d-manager-2.0.1
 sudo sh install.sh --with-game --players 8 --world RWG:8192 --crossplay --start
 ```
 Relancer `sudo sh install.sh` d'une nouvelle version **met à jour** l'installation (réglages, mots de passe, mondes et personnages conservés).
@@ -37,7 +37,12 @@ Relancer `sudo sh install.sh` d'une nouvelle version **met à jour** l'installat
 
 ## Correctifs
 
-Tous les correctifs depuis la première version (le plus récent en premier). Les anciennes versions restent téléchargeables dans les [Releases](https://github.com/mcie-project/mcie-7d2d-manager/releases).
+Tous les correctifs depuis la première version (le plus récent en premier). Les anciennes versions restent téléchargeables dans les [Releases](https://github.com/mcie-project/mcie-7d2d-manager/releases) ; pour ajouter l'ISO à une ancienne version : onglet **Actions › Release › Run workflow**, version voulue (ex. `v1.0.7`).
+
+### Version 2.0.1
+- Release : elle est créée dès l'envoi de l'étiquette (texte, application, documentation, kit ISO), puis l'ISO y est ajoutée quand elle est prête (20 à 30 minutes). Avant, la Release n'apparaissait qu'à la toute fin, et pas du tout si l'ISO échouait.
+- ISO des anciennes versions : Actions › Release › Run workflow, avec la version voulue (ex. v1.0.7), fabrique l'ISO de n'importe quelle version et l'ajoute à sa Release. Sans version indiquée : la plus récente.
+- Fabrication de l'ISO plus fiable : téléchargement de la netinst Debian 13 avec deux adresses et des reprises, envoi de l'ISO avec trois essais ; en cas d'échec, la Release l'indique avec la marche à suivre.
 
 ### Version 2.0.0
 - Dépôt simplifié : moins de fichiers (README unique, plus de doublons .txt ni de zips dans le dépôt) ; la documentation HTML/PDF, les zips et l'ISO sont fabriqués par GitHub Actions (workflow unique « Release ») et joints à la Release. Les anciennes versions restent disponibles : historique, étiquettes v1.x et Releases conservés.
